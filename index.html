@@ -874,12 +874,10 @@
       else el.classList.toggle("open");
     }
 
-    function abrirWhatsAppSeguro(texto) {
-      const ruta = "https://whatsapp.com" + WHATSAPP_NUMBER + "&text=" + encodeURIComponent(texto);
-      const ventana = window.open(ruta, "_blank");
-      if (!ventana) {
-        window.location.href = ruta;
-      }
+        function abrirWhatsAppSeguro(texto) {
+      const base = "https://" + "wa.me" + "/";
+      const url = base + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
+      window.location.href = url;
     }
 
     function sendWhatsApp() {
