@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORE Indumentaria — Mujer, Hombre y Niños</title>
+  <style>
+    :root {
+      --bg: #fdf8fa;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #111827;
+      --pink-bg: #fce7f3;
+      --pink-border: #fbcfe8;
+      --accent: #be185d;
+      --green: #15803d;
+      --whatsapp: #16a34a;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    header {
+      background: var(--pink-bg);
+      color: var(--text);
+      padding: 14px 18px;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid var(--pink-border);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .brand-logo { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 1.5px solid #0f172a; display: flex; align-items: center; justify-content: center;
+      font-family: Georgia, serif; font-weight: 800; font-size: 1.15rem; color: #0f172a;
+      background: rgba(255,255,255,0.5);
+    }
+    .brand-text h1 {
+      font-family: Georgia, serif; font-size: 1.38rem; font-weight: 800;
+      letter-spacing: 2px; color: #0f172a; line-height: 1;
+    }
+    .brand-text span {
+      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
+      color: #0f172a; display: block; margin-top: 3px; font-weight: 600;
+    }
+
+    .header-actions { display: flex; gap: 6px; align-items: center; }
+    .icon-btn {
+      background: rgba(15, 23, 42, 0.08); color: #0f172a; border: 1px solid rgba(15, 23, 42, 0.25);
+      padding: 8px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .cart-trigger {
+      background: #0f172a; color: #fce7f3; border: none;
+      padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+
+    .audience-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .aud-btn {
+      background: #fff; border: 1.5px solid var(--border); color: var(--text);
+      padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: center;
+    }
+    .aud-btn.active { background: var(--pink-bg); border-color: #0f172a; color: #0f172a; }
+    .admin-panel {
+      display: none; background: #fff; border: 2px solid #0f172a;
+      border-radius: 14px; padding: 16px; margin-bottom: 20px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .admin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .admin-field { display: flex; flex-direction: column; gap: 4px; }
+    .admin-field label { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+    .admin-field input, .admin-field select { padding: 9px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.86rem; }
+    .admin-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn-save-prod { background: #0f172a; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .btn-save-prod:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sec { background: #f1f5f9; color: #0f172a; border: 1px solid var(--border); padding: 9px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .cloud-badge { font-size: 0.75rem; padding: 6px 10px; border-radius: 6px; background: #f1f5f9; color: #475569; margin-bottom: 12px; display: block; font-weight: 600; }
+
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .search-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .search-box { flex: 1; min-width: 210px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.92rem; background: #fff; }
+    .size-filter { padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 0.88rem; background: #fff; font-weight: 600; }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .filter-btn { background: #fff; border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 0.83rem; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .thumb { height: 205px; background: #f1f5f9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .badge-top { position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .badge-tag { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+
+    .admin-card-bar { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; }
+    .edit-price-btn { background: #0284c7; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .del-prod-btn { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-size: 1rem; font-weight: 700; }
+    .card-fabric { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+    .label-mini { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-top: 2px; }
+    .colors { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+    .color-dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cbd5e1; cursor: pointer; }
+    .color-dot.selected { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .color-name { font-size: 0.78rem; color: var(--text); font-weight: 600; margin-left: 4px; }
+    .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .size-btn { border: 1px solid var(--border); background: #f8fafc; padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    .size-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .price-box { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 2px; }
+    .price-cash { font-size: 1.12rem; font-weight: 800; color: var(--green); }
+    .price-cash span { font-size: 0.7rem; font-weight: 700; background: #dcfce7; padding: 2px 6px; border-radius: 4px; }
+    .price-list { font-size: 0.78rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 6px; margin-top: 6px; }
+    .btn-measure { flex: 1; padding: 9px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn-select { flex: 1.4; padding: 9px; border: none; background: var(--primary); color: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 460px; border-radius: 14px; padding: 18px; max-height: 88vh; overflow-y: auto; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 8px; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: center; }
+    th { background: #f1f5f9; font-weight: 700; }
+
+    .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.48); display: none; justify-content: flex-end; z-index: 60; }
+    .drawer-backdrop.open { display: flex; }
+    .drawer { background: #fff; width: 100%; max-width: 410px; height: 100%; padding: 18px; display: flex; flex-direction: column; overflow-y: auto; }
+    .drawer-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    .cart-items { flex: 1; overflow-y: auto; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; min-height: 110px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--border); padding: 9px; border-radius: 10px; font-size: 0.82rem; }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
+    .qty-btn { width: 25px; height: 25px; border: 1px solid var(--border); background: #f1f5f9; border-radius: 6px; font-weight: 700; cursor: pointer; }
+    .checkout-opts { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .checkout-opts label { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .checkout-opts select, .checkout-opts input { width: 100%; padding: 9px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.85rem; }
+    .total-box { background: #f8fafc; padding: 10px; border-radius: 10px; margin-top: 8px; font-size: 0.85rem; }
+    .total-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .total-final { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 800; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 4px; }
+    .wa-btn { margin-top: 10px; width: 100%; background: var(--whatsapp); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .clear-btn { margin-top: 6px; width: 100%; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-logo">
+      <div class="brand-badge">M</div>
+      <div class="brand-text">
+        <h1>MORE</h1>
+        <span>Indumentaria</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openGeneralGuide()">📏 Talles</button>
+      <button class="icon-btn" onclick="toggleAdminAuth()" title="Administrar catálogo">🔒 Admin</button>
+      <button class="cart-trigger" onclick="toggleCart()">🛒 (<span id="cart-count">0</span>)</button>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="admin-panel" id="admin-panel">
+      <div class="admin-head">
+        <h3 id="adm-form-title">⚙️ Cargar nueva prenda · MORE</h3>
+        <button onclick="logoutAdmin()" style="border:none;background:none;font-weight:700;cursor:pointer;">Cerrar Admin ✕</button>
+      </div>
+      <span class="cloud-badge" id="cloud-status">⏳ Verificando conexión con la nube...</span>
+      <input type="hidden" id="adm-edit-id" value="" />
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label>Público *</label>
+          <select id="adm-audience">
+            <option value="Mujer">Mujer</option>
+            <option value="Hombre">Hombre</option>
+            <option value="Niños">Niños / Bebés</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label>Nombre de la prenda *</label>
+          <input type="text" id="adm-name" placeholder="Ej. Remera Algodón / Vestido" />
+        </div>
+        <div class="admin-field">
+          <label>Categoría</label>
+          <select id="adm-cat">
+            <option value="Vestidos Fiesta">Vestidos Fiesta</option>
+            <option value="Vestidos Día">Vestidos Día</option>
+            <option value="Remeras y Chombas">Remeras y Chombas</option>
+            <option value="Camisas y Blusas">Camisas y Blusas</option>
+            <option value="Pantalones y Jeans">Pantalones y Jeans</option>
+            <option value="Buzos y Camperas">Buzos y Camperas</option>
+            <option value="Conjuntos y Bebés">Conjuntos y Bebés</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label>Precio de Lista ($) *</label>
+          <input type="number" id="adm-price" placeholder="Ej. 45000" />
+        </div>
+        <div class="admin-field">
+          <label>Etiqueta (opcional)</label>
+          <input type="text" id="adm-tag" placeholder="Ej. Nuevo, Oferta" />
+        </div>
+        <div class="admin-field">
+          <label>Talles (separados por coma)</label>
+          <input type="text" id="adm-sizes" value="S, M, L, XL" placeholder="Ej. 4, 6, 8, 10 o S, M, L" />
+        </div>
+        <div class="admin-field">
+          <label>Colores (separados por coma)</label>
+          <input type="text" id="adm-colors" value="Negro, Blanco, Azul" />
+        </div>
+        <div class="admin-field">
+          <label>Descripción de tela y calce</label>
+          <input type="text" id="adm-fabric" placeholder="Ej. Algodón peinado 24/1" />
+        </div>
+        <div class="admin-field">
+          <label>Foto desde celular / galería</label>
+          <input type="file" id="adm-photo" accept="image/*" />
+        </div>
+      </div>
+      <div class="admin-btns">
+        <button class="btn-save-prod" id="adm-submit-btn" onclick="saveProductForm()">+ Publicar prenda</button>
+        <button class="btn-sec" id="adm-cancel-edit" style="display:none;" onclick="resetAdminForm()">Cancelar edición</button>
+        <button class="btn-sec" onclick="exportCatalog()">⬇️ Respaldar catálogo</button>
+        <button class="btn-sec" onclick="document.getElementById('import-file').click()">⬆️ Restaurar catálogo</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importCatalog(event)" />
+      </div>
+    </div>
+    <div class="audience-tabs">
+      <button class="aud-btn active" onclick="setAudience('Todos', this)">Todo</button>
+      <button class="aud-btn" onclick="setAudience('Mujer', this)">Mujer</button>
+      <button class="aud-btn" onclick="setAudience('Hombre', this)">Hombre</button>
+      <button class="aud-btn" onclick="setAudience('Niños', this)">Niños</button>
+    </div>
+
+    <div class="controls">
+      <div class="search-row">
+        <input type="text" id="search" class="search-box" placeholder="Buscar vestido, remera hombre, conjunto niño, jean..." oninput="renderProducts()" />
+        <select id="size-filter" class="size-filter" onchange="renderProducts()">
+          <option value="ALL">Todos los talles</option>
+          <optgroup label="Adultos">
+            <option value="S">Talle S</option>
+            <option value="M">Talle M</option>
+            <option value="L">Talle L</option>
+            <option value="XL">Talle XL</option>
+            <option value="XXL">Talle XXL</option>
+            <option value="38">Talle 38</option>
+            <option value="40">Talle 40</option>
+            <option value="42">Talle 42</option>
+            <option value="44">Talle 44</option>
+          </optgroup>
+          <optgroup label="Niños / Bebés">
+            <option value="2">Talle 2</option>
+            <option value="4">Talle 4</option>
+            <option value="6">Talle 6</option>
+            <option value="8">Talle 8</option>
+            <option value="10">Talle 10</option>
+            <option value="12">Talle 12</option>
+            <option value="14">Talle 14</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setCategory('Todos', this)">Todas las prendas</button>
+        <button class="filter-btn" onclick="setCategory('Vestidos Fiesta', this)">Vestidos Fiesta</button>
+        <button class="filter-btn" onclick="setCategory('Vestidos Día', this)">Vestidos Día</button>
+        <button class="filter-btn" onclick="setCategory('Remeras y Chombas', this)">Remeras y Chombas</button>
+        <button class="filter-btn" onclick="setCategory('Camisas y Blusas', this)">Camisas y Blusas</button>
+        <button class="filter-btn" onclick="setCategory('Pantalones y Jeans', this)">Pantalones y Jeans</button>
+        <button class="filter-btn" onclick="setCategory('Buzos y Camperas', this)">Buzos y Camperas</button>
+        <button class="filter-btn" onclick="setCategory('Conjuntos y Bebés', this)">Conjuntos y Bebés</button>
+      </div>
+    </div>
+
+    <div class="grid" id="product-grid"></div>
+  </div>
+
+  <div class="modal-backdrop" id="measure-modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="modal-title">Medidas de la prenda</h3>
+        <button onclick="closeModal()" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <p id="modal-note" style="font-size:0.82rem; color:#64748b; margin-bottom:8px;"></p>
+      <div id="modal-table"></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="cart-drawer" onclick="if(event.target===this) toggleCart()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h3>Tu Pedido · MORE</h3>
+        <button onclick="toggleCart()" style="border:none;background:none;font-size:1.3rem;cursor:pointer;">✕</button>
+      </div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="checkout-opts">
+        <label>Tu nombre</label>
+        <input type="text" id="client-name" placeholder="Ej. Camila Pérez" />
+        <label>Forma de entrega</label>
+        <select id="delivery-method" onchange="renderCart()">
+          <option value="Retiro por Showroom / Local ($0)" data-cost="0">Retiro por Showroom / Local (Gratis)</option>
+          <option value="Envío Cadetería / Moto ($3.500)" data-cost="3500">Envío Cadetería / Moto (+$3.500)</option>
+          <option value="Correo a todo el país ($6.500)" data-cost="6500">Correo a todo el país (+$6.500)</option>
+        </select>
+        <label>Medio de pago</label>
+        <select id="payment-method" onchange="renderCart()">
+          <option value="Transferencia / Efectivo (20% OFF)">Transferencia / Efectivo (20% OFF en prendas)</option>
+          <option value="Tarjeta / Link de pago (Precio Lista)">Tarjeta / Link de pago (Precio Lista)</option>
+        </select>
+      </div>
+      <div class="total-box" id="total-box"></div>
+      <button class="wa-btn" onclick="sendWhatsApp()">📲 Enviar pedido por WhatsApp</button>
+      <button class="clear-btn" onclick="clearCart()">Vaciar carrito</button>
+    </div>
+  </div>
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+
+  <script>
+    const FIREBASE_CONFIG = {
+      apiKey: "PEGAR_TU_API_KEY",
+      authDomain: "PEGAR_TU_https://firebaseapp.com",
+      projectId: "PEGAR_TU_PROJECT_ID",
+      storageBucket: "PEGAR_TU_https://appspot.com",
+      messagingSenderId: "PEGAR_SENDER_ID",
+      appId: "PEGAR_APP_ID"
+    };
+
+    const WHATSAPP_NUMBER = "5493517021943";
+    const ADMIN_PIN = "1234";
+    const CASH_DISCOUNT = 0.20;
+
+    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300'><rect width='100%' height='100%' fill='%23fce7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%230f172a'>MORE Indumentaria</text></svg>";
+
+    const COLOR_MAP = {
+      "negro": "#111827", "blanco": "#ffffff", "rosa": "#f472b6", "fucsia": "#db2777",
+      "bordó": "#7f1d1d", "rojo": "#dc2626", "verde": "#15803d", "azul": "#2563eb",
+      "azul marino": "#1e3a8a", "celeste": "#7dd3fc", "beige": "#d6d3d1", "crudo": "#fef3c7",
+      "gris": "#64748b", "amarillo": "#facc15", "naranja": "#f97316"
+    };
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "1",
+        audience: "Mujer",
+        name: "Vestido Largo Satén Tajo",
+        category: "Vestidos Fiesta",
+        tag: "Nuevo",
+        listPrice: 68000,
+        image: PLACEHOLDER_IMG,
+        fabric: "Satén elastizado con caída pesada. No transparenta, cierre invisible atrás.",
+        colors: [{ name: "Bordó", hex: "#7f1d1d" }, { name: "Negro", hex: "#111827" }],
+        sizes: ["S", "M", "L", "XL"],
+        measurements: [
+          { size: "S", busto: "84-88 cm", cintura: "66-70 cm", cadera: "90-94 cm", largo: "142 cm" },
+          { size: "M", busto: "89-93 cm", cintura: "71-75 cm", cadera: "95-99 cm", largo: "144 cm" },
+          { size: "L", busto: "94-98 cm", cintura: "76-80 cm", cadera: "100-104 cm", largo: "145 cm" }
+        ],
+        createdAt: 4
+      },
+      {
+        id: "2",
+        audience: "Hombre",
+        name: "Remera Algodón Peinado Clásica",
+        category: "Remeras y Chombas",
+        tag: "Top Ventas",
+        listPrice: 24000,
+        image: PLACEHOLDER_IMG,
+        fabric: "Algodón 24/1 cuello redondo reforzado, no achica al lavar.",
+        colors: [{ name: "Blanco", hex: "#ffffff" }, { name: "Negro", hex: "#111827" }, { name: "Azul Marino", hex: "#1e3a8a" }],
+        sizes: ["S", "M", "L", "XL", "XXL"],
+        measurements: [],
+        createdAt: 3
+      },
+      {
+        id: "3",
+        audience: "Hombre",
+        name: "Jean Clásico Corte Recto",
+        category: "Pantalones y Jeans",
+        tag: "",
+        listPrice: 54000,
+        image: PLACEHOLDER_IMG,
+        fabric: "Denim con 2% elastano para mayor comodidad diaria.",
+        colors: [{ name: "Azul", hex: "#2563eb" }, { name: "Negro", hex: "#111827" }],
+        sizes: ["40", "42", "44", "46"],
+        measurements: [],
+        createdAt: 2
+      },
+      {
+        id: "4",
+        audience: "Niños",
+        name: "Conjunto Buzo + Jogger Frisa",
+        category: "Conjuntos y Bebés",
+        tag: "Nuevo",
+        listPrice: 36000,
+        image: PLACEHOLDER_IMG,
+        fabric: "Algodón con frisa suave por dentro, cintura elastizada con cordón.",
+        colors: [{ name: "Gris", hex: "#64748b" }, { name: "Rosa", hex: "#f472b6" }, { name: "Azul", hex: "#2563eb" }],
+        sizes: ["4", "6", "8", "10", "12"],
+        measurements: [],
+        createdAt: 1
+      }
+    ];
+    let db = null;
+    let useCloud = false;
+    let products = JSON.parse(localStorage.getItem("more_products_v2") || "null") || DEFAULT_PRODUCTS;
+    let cart = JSON.parse(localStorage.getItem("more_indumentaria_cart") || "[]");
+    let currentAudience = "Todos";
+    let currentCategory = "Todos";
+    let selectedState = {};
+    let isAdmin = false;
+
+    const statusBadge = document.getElementById("cloud-status");
+
+    if (FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.includes("PEGAR_") && window.firebase) {
+      try {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        useCloud = true;
+        statusBadge.textContent = "🟢 Conectado a Firebase (Tus clientas ven los cambios en vivo)";
+        statusBadge.style.background = "#dcfce7";
+        statusBadge.style.color = "#15803d";
+
+        db.collection("productos").orderBy("createdAt", "desc").onSnapshot((snapshot) => {
+          if (!snapshot.empty) {
+            products = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
+            localStorage.setItem("more_products_v2", JSON.stringify(products));
+          } else {
+            products = DEFAULT_PRODUCTS;
+          }
+          syncSelectedState();
+          renderProducts();
+        }, (err) => {
+          console.error("Error leyendo Firestore:", err);
+          statusBadge.textContent = "⚠️ Error de permisos en Firebase (revisá las Reglas)";
+        });
+      } catch (e) {
+        console.error(e);
+      }
+    } else {
+      statusBadge.textContent = "🟡 Modo local: pegá tu FIREBASE_CONFIG en el código para sincronizar en la nube";
+    }
+
+    function syncSelectedState() {
+      products.forEach(p => {
+        const pid = String(p.id);
+        if (!selectedState[pid]) {
+          selectedState[pid] = {
+            size: (p.sizes && p.sizes[0]) || "Único",
+            color: (p.colors && p.colors[0] && p.colors[0].name) || "Único"
+          };
+        }
+      });
+    }
+    syncSelectedState();
+
+    function formatARS(num) {
+      return "$" + Math.round(num).toLocaleString("es-AR");
+    }
+
+    function toggleAdminAuth() {
+      if (isAdmin) {
+        document.getElementById("admin-panel").classList.toggle("open");
+        return;
+      }
+      const pin = prompt("Ingresá la clave de administrador de MORE:");
+      if (pin === ADMIN_PIN) {
+        isAdmin = true;
+        document.getElementById("admin-panel").classList.add("open");
+        renderProducts();
+      } else if (pin !== null) {
+        alert("Clave incorrecta.");
+      }
+    }
+
+    function logoutAdmin() {
+      isAdmin = false;
+      resetAdminForm();
+      document.getElementById("admin-panel").classList.remove("open");
+      renderProducts();
+    }
+
+    function compressImage(file, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const maxW = 550;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          callback(canvas.toDataURL("image/jpeg", 0.72));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startEditProduct(id) {
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById("adm-edit-id").value = p.id;
+      document.getElementById("adm-audience").value = p.audience || "Mujer";
+      document.getElementById("adm-name").value = p.name;
+      document.getElementById("adm-cat").value = p.category;
+      document.getElementById("adm-price").value = p.listPrice;
+      document.getElementById("adm-tag").value = p.tag || "";
+      document.getElementById("adm-sizes").value = p.sizes.join(", ");
+      document.getElementById("adm-colors").value = p.colors.map(c => c.name).join(", ");
+      document.getElementById("adm-fabric").value = p.fabric;
+
+      document.getElementById("adm-form-title").textContent = "✏️ Editando prenda: " + p.name;
+      document.getElementById("adm-submit-btn").textContent = "Guardar cambios";
+      document.getElementById("adm-cancel-edit").style.display = "inline-block";
+      document.getElementById("admin-panel").classList.add("open");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetAdminForm() {
+      document.getElementById("adm-edit-id").value = "";
+      document.getElementById("adm-name").value = "";
+      document.getElementById("adm-price").value = "";
+      document.getElementById("adm-tag").value = "";
+      document.getElementById("adm-fabric").value = "";
+      document.getElementById("adm-photo").value = "";
+      document.getElementById("adm-form-title").textContent = "⚙️ Cargar nueva prenda · MORE";
+      document.getElementById("adm-submit-btn").textContent = "+ Publicar prenda";
+      document.getElementById("adm-cancel-edit").style.display = "none";
+    }
+    function saveProductForm() {
+      const editId = document.getElementById("adm-edit-id").value;
+      const audience = document.getElementById("adm-audience").value;
+      const name = document.getElementById("adm-name").value.trim();
+      const category = document.getElementById("adm-cat").value;
+      const listPrice = Number(document.getElementById("adm-price").value);
+      const tag = document.getElementById("adm-tag").value.trim();
+      const sizesRaw = document.getElementById("adm-sizes").value.split(",").map(s => s.trim()).filter(Boolean);
+      const colorsRaw = document.getElementById("adm-colors").value.split(",").map(c => c.trim()).filter(Boolean);
+      const fabric = document.getElementById("adm-fabric").value.trim() || "Consultar medidas y calce.";
+      const photoInput = document.getElementById("adm-photo");
+      const submitBtn = document.getElementById("adm-submit-btn");
+
+      if (!name || !listPrice) return alert("Completá al menos el nombre y el precio.");
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Subiendo...";
+
+      const colors = (colorsRaw.length ? colorsRaw : ["Único"]).map(cName => {
+        const key = cName.toLowerCase();
+        return { name: cName, hex: COLOR_MAP[key] || "#94a3b8" };
+      });
+      const sizes = sizesRaw.length ? sizesRaw : ["Único"];
+
+      const finalizeSave = async (imgUrl) => {
+        try {
+          if (editId) {
+            const idx = products.findIndex(x => String(x.id) === String(editId));
+            if (idx !== -1) {
+              const updatedProd = {
+                ...products[idx],
+                audience, name, category, tag, listPrice, fabric, colors, sizes,
+                image: imgUrl || products[idx].image
+              };
+              if (useCloud) {
+                await db.collection("productos").doc(String(editId)).set(updatedProd);
+              } else {
+                products[idx] = updatedProd;
+              }
+              selectedState[String(editId)] = { size: sizes[0], color: colors[0].name };
+            }
+            alert("¡Prenda y precio actualizados!");
+          } else {
+            const newId = String(Date.now());
+            const newProd = {
+              id: newId,
+              audience, name, category, tag, listPrice,
+              image: imgUrl || PLACEHOLDER_IMG,
+              fabric, colors, sizes, measurements: [],
+              createdAt: Date.now()
+            };
+            if (useCloud) {
+              await db.collection("productos").doc(newId).set(newProd);
+            } else {
+              products.unshift(newProd);
+            }
+            alert("¡Prenda publicada!");
+          }
+
+          if (!useCloud) {
+            localStorage.setItem("more_products_v2", JSON.stringify(products));
+            syncSelectedState();
+            renderProducts();
+          }
+          resetAdminForm();
+        } catch (err) {
+          console.error(err);
+          alert("No se pudo guardar en la nube. Verificá tu conexión o las reglas de Firebase.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "+ Publicar prenda";
+        }
+      };
+
+      if (photoInput.files && photoInput.files[0]) {
+        compressImage(photoInput.files[0], finalizeSave);
+      } else {
+        finalizeSave(null);
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("¿Eliminar esta prenda del catálogo?")) return;
+      const strId = String(id);
+      if (useCloud) {
+        try {
+          await db.collection("productos").doc(strId).delete();
+        } catch (err) {
+          alert("Error al eliminar en la nube.");
+        }
+      } else {
+        products = products.filter(p => String(p.id) !== strId);
+        localStorage.setItem("more_products_v2", JSON.stringify(products));
+        renderProducts();
+      }
+    }
+
+    function exportCatalog() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "catalogo-more-indumentaria.json";
+      a.click();
+    }
+
+    function importCatalog(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function(ev) {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (Array.isArray(data)) {
+            if (useCloud) {
+              for (const item of data) {
+                const docId = String(item.id || Date.now() + Math.random());
+                await db.collection("productos").doc(docId).set({ ...item, id: docId, createdAt: item.createdAt || Date.now() });
+              }
+              alert("Catálogo subido a Firebase correctamente.");
+            } else {
+              products = data;
+              localStorage.setItem("more_products_v2", JSON.stringify(products));
+              syncSelectedState();
+              renderProducts();
+              alert("Catálogo restaurado localmente.");
+            }
+          }
+        } catch (err) {
+          alert("El archivo no es válido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function setAudience(aud, btn) {
+      currentAudience = aud;
+      document.querySelectorAll(".aud-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function pickColor(id, colorName) {
+      selectedState[String(id)].color = colorName;
+      renderProducts();
+    }
+
+    function pickSize(id, size) {
+      selectedState[String(id)].size = size;
+      renderProducts();
+    }
+    function renderProducts() {
+      const q = document.getElementById("search").value.toLowerCase().trim();
+      const sizeFilter = document.getElementById("size-filter").value;
+      const grid = document.getElementById("product-grid");
+
+      const list = products.filter(p => {
+        const matchAud = currentAudience === "Todos" || (p.audience || "Mujer") === currentAudience;
+        const matchCat = currentCategory === "Todos" || p.category === currentCategory;
+        const matchSize = sizeFilter === "ALL" || p.sizes.includes(sizeFilter);
+        const matchText = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        return matchAud && matchCat && matchSize && matchText;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:30px; color:#64748b;">No hay prendas con esa combinación de filtros.</p>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const pid = String(p.id);
+        const cashPrice = p.listPrice * (1 - CASH_DISCOUNT);
+        const st = selectedState[pid] || { size: p.sizes[0], color: p.colors[0].name };
+        const audLabel = p.audience ? p.audience + " · " : "";
+
+        return `
+          <div class="card">
+            <div class="thumb">
+              <span class="badge-top">${audLabel}${p.category}</span>
+              ${p.tag ? `<span class="badge-tag">${p.tag}</span>` : ""}
+              ${isAdmin ? `
+                <div class="admin-card-bar">
+                  <button class="edit-price-btn" onclick="startEditProduct('${pid}')">✏️ Editar / Precio</button>
+                  <button class="del-prod-btn" onclick="deleteProduct('${pid}')">🗑️</button>
+                </div>
+              ` : ""}
+              <img src="${p.image || PLACEHOLDER_IMG}" alt="${p.name}" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">${p.name}</div>
+              <div class="card-fabric">${p.fabric}</div>
+              <div class="label-mini">Color: <span class="color-name">${st.color}</span></div>
+              <div class="colors">
+                ${p.colors.map(c => `<button class="color-dot ${st.color === c.name ? "selected" : ""}" style="background:${c.hex};" title="${c.name}" onclick="pickColor('${pid}', '${c.name}')"></button>`).join("")}
+              </div>
+              <div class="label-mini">Talle</div>
+              <div class="sizes">
+                ${p.sizes.map(s => `<button class="size-btn ${st.size === s ? "selected" : ""}" onclick="pickSize('${pid}', '${s}')">${s}</button>`).join("")}
+              </div>
+              <div class="price-box">
+                <div class="price-cash">${formatARS(cashPrice)} <span>-20% Transf/Efvo</span></div>
+                <div class="price-list">Precio lista / cuotas: ${formatARS(p.listPrice)}</div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-measure" onclick="openProductMeasures('${pid}')">📏 Medidas</button>
+                <button class="btn-select" onclick="addToCart('${pid}')">+ Agregar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openProductMeasures(id) {
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p || !p.measurements || !p.measurements.length) return openGeneralGuide();
+      document.getElementById("modal-title").textContent = "Medidas · " + p.name;
+      document.getElementById("modal-note").textContent = "Medidas aproximadas expresadas en centímetros.";
+      document.getElementById("modal-table").innerHTML = `
+        <table>
+          <thead><tr><th>Talle</th><th>Busto</th><th>Cintura</th><th>Cadera</th><th>Largo</th></tr></thead>
+          <tbody>
+            ${p.measurements.map(m => `<tr><td><strong>${m.size}</strong></td><td>${m.busto}</td><td>${m.cintura}</td><td>${m.cadera}</td><td>${m.largo}</td></tr>`).join("")}
+          </tbody>
+        </table>
+      `;
+      document.getElementById("measure-modal").classList.add("open");
+    }
+
+    function openGeneralGuide() {
+      document.getElementById("modal-title").textContent = "Guía de Talles · MORE";
+      document.getElementById("modal-note").textContent = "Referencia orientativa para Mujer, Hombre y Niños.";
+      document.getElementById("modal-table").innerHTML = `
+        <strong>Adultos (Mujer / Hombre)</strong>
+        <table>
+          <thead><tr><th>Talle</th><th>Pecho / Busto</th><th>Cintura</th><th>Cadera</th></tr></thead>
+          <tbody>
+            <tr><td><strong>S (36-38)</strong></td><td>84-92 cm</td><td>66-76 cm</td><td>90-96 cm</td></tr>
+            <tr><td><strong>M (40-42)</strong></td><td>93-100 cm</td><td>77-84 cm</td><td>97-102 cm</td></tr>
+            <tr><td><strong>L (44)</strong></td><td>101-108 cm</td><td>85-92 cm</td><td>103-108 cm</td></tr>
+            <tr><td><strong>XL (46)</strong></td><td>109-116 cm</td><td>93-100 cm</td><td>109-115 cm</td></tr>
+          </tbody>
+        </table>
+        <br/>
+        <strong>Niños (por edad aproximada)</strong>
+        <table>
+          <thead><tr><th>Talle</th><th>Edad aprox.</th><th>Altura aprox.</th></tr></thead>
+          <tbody>
+            <tr><td><strong>4</strong></td><td>3 - 4 años</td><td>98 - 104 cm</td></tr>
+            <tr><td><strong>6</strong></td><td>5 - 6 años</td><td>110 - 116 cm</td></tr>
+            <tr><td><strong>8</strong></td><td>7 - 8 años</td><td>122 - 128 cm</td></tr>
+            <tr><td><strong>10</strong></td><td>9 - 10 años</td><td>134 - 140 cm</td></tr>
+            <tr><td><strong>12</strong></td><td>11 - 12 años</td><td>146 - 152 cm</td></tr>
+          </tbody>
+        </table>
+      `;
+      document.getElementById("measure-modal").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("measure-modal").classList.remove("open");
+    }
+    function addToCart(id) {
+      const pid = String(id);
+      const p = products.find(x => String(x.id) === pid);
+      const st = selectedState[pid];
+      const found = cart.find(i => String(i.id) === pid && i.size === st.size && i.color === st.color);
+      if (found) found.qty += 1;
+      else cart.push({ id: pid, name: p.name, listPrice: p.listPrice, size: st.size, color: st.color, qty: 1 });
+      saveCart();
+      toggleCart(true);
+    }
+
+    function changeQty(idx, delta) {
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem("more_indumentaria_cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function renderCart() {
+      const count = cart.reduce((acc, i) => acc + i.qty, 0);
+      document.getElementById("cart-count").textContent = count;
+
+      const itemsEl = document.getElementById("cart-items");
+      if (!cart.length) {
+        itemsEl.innerHTML = `<p style="color:#64748b; text-align:center; margin-top:30px;">Tu carrito está vacío.</p>`;
+      } else {
+        itemsEl.innerHTML = cart.map((item, idx) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong><br/>
+              <span style="color:#64748b;">Color: ${item.color} · Talle: ${item.size}</span>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotalList = cart.reduce((acc, i) => acc + i.listPrice * i.qty, 0);
+      const paySelect = document.getElementById("payment-method").value;
+      const isCash = paySelect.includes("20% OFF");
+      const discount = isCash ? subtotalList * CASH_DISCOUNT : 0;
+
+      const delSelect = document.getElementById("delivery-method");
+      const shipping = Number(delSelect.options[delSelect.selectedIndex].dataset.cost || 0);
+      const finalTotal = subtotalList - discount + shipping;
+
+      document.getElementById("total-box").innerHTML = `
+        <div class="total-row"><span>Prendas (precio lista):</span><span>${formatARS(subtotalList)}</span></div>
+        ${isCash ? `<div class="total-row" style="color:#15803d;"><span>Descuento Transf/Efvo:</span><span>-${formatARS(discount)}</span></div>` : ""}
+        <div class="total-row"><span>Envío / Retiro:</span><span>${formatARS(shipping)}</span></div>
+        <div class="total-final"><span>Total a pagar:</span><span>${formatARS(finalTotal)}</span></div>
+      `;
+    }
+
+    function toggleCart(forceOpen) {
+      const el = document.getElementById("cart-drawer");
+      if (forceOpen === true) el.classList.add("open");
+      else el.classList.toggle("open");
+    }
+
+    function abrirWhatsAppSeguro(texto) {
+      const ruta = "https://whatsapp.com" + WHATSAPP_NUMBER + "&text=" + encodeURIComponent(texto);
+      const ventana = window.open(ruta, "_blank");
+      if (!ventana) {
+        window.location.href = ruta;
+      }
+    }
+
+    function sendWhatsApp() {
+      if (!cart.length) return alert("Agregá al menos una prenda primero.");
+      const clientName = document.getElementById("client-name").value.trim() || "Cliente";
+      const delivery = document.getElementById("delivery-method").value;
+      const payment = document.getElementById("payment-method").value;
+
+      const subtotalList = cart.reduce((acc, i) => acc + i.listPrice * i.qty, 0);
+      const isCash = payment.includes("20% OFF");
+      const discount = isCash ? subtotalList * CASH_DISCOUNT : 0;
+      const delSelect = document.getElementById("delivery-method");
+      const shipping = Number(delSelect.options[delSelect.selectedIndex].dataset.cost || 0);
+      const finalTotal = subtotalList - discount + shipping;
+
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} | Color: ${i.color} | Talle: ${i.size}`);
+      const msg = `Hola MORE Indumentaria! Soy *${clientName}* y quiero hacer este pedido:\n\n${lines.join("\n")}\n\n*Entrega:* ${delivery}\n*Pago:* ${payment}\n*Total estimado:* ${formatARS(finalTotal)}`;
+
+      abrirWhatsAppSeguro(msg);
+    }
+
+    renderProducts();
+    renderCart();
+  </script>
+
+  <button type="button" onclick="abrirWhatsAppSeguro('Hola MORE Indumentaria! Quisiera hacer una consulta.')"
+    style="position:fixed;bottom:18px;right:18px;z-index:40;background:#16a34a;color:#fff;border:none;padding:11px 16px;border-radius:999px;font-weight:700;font-size:0.85rem;cursor:pointer;box-shadow:0 4px 14px rgba(22,163,74,0.35);">
+    📲 WhatsApp: 351 702-1943
+  </button>
+</body>
+</html>
