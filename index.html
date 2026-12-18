@@ -424,23 +424,30 @@
       renderProducts();
     }
 
-    function compressImage(file, callback) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const canvas = document.createElement("canvas");
-          const maxW = 550;
-          const scale = Math.min(1, maxW / img.width);
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-          callback(canvas.toDataURL("image/jpeg", 0.72));
+        function compressImages(files, callback) {
+      if (!files || !files.length) return callback([]);
+      const results = [];
+      let done = 0;
+      const limit = Math.min(files.length, 4);
+      Array.from(files).slice(0, limit).forEach((file, index) => {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = new Image();
+          img.onload = function() {
+            const canvas = document.createElement("canvas");
+            const maxW = 450;
+            const scale = Math.min(1, maxW / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            results[index] = canvas.toDataURL("image/jpeg", 0.65);
+            done++;
+            if (done === limit) callback(results);
+          };
+          img.src = e.target.result;
         };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+        reader.readAsDataURL(file);
+      });
     }
 
     function startEditProduct(id) {
@@ -474,39 +481,17 @@
       document.getElementById("adm-submit-btn").textContent = "+ Publicar prenda";
       document.getElementById("adm-cancel-edit").style.display = "none";
     }
-    function saveProductForm() {
-      const editId = document.getElementById("adm-edit-id").value;
-      const audience = document.getElementById("adm-audience").value;
-      const name = document.getElementById("adm-name").value.trim();
-      const category = document.getElementById("adm-cat").value;
-      const listPrice = Number(document.getElementById("adm-price").value);
-      const tag = document.getElementById("adm-tag").value.trim();
-      const sizesRaw = document.getElementById("adm-sizes").value.split(",").map(s => s.trim()).filter(Boolean);
-      const colorsRaw = document.getElementById("adm-colors").value.split(",").map(c => c.trim()).filter(Boolean);
-      const fabric = document.getElementById("adm-fabric").value.trim() || "Consultar medidas y calce.";
-      const photoInput = document.getElementById("adm-photo");
-      const submitBtn = document.getElementById("adm-submit-btn");
-
-      if (!name || !listPrice) return alert("Completá al menos el nombre y el precio.");
-
-      submitBtn.disabled = true;
-      submitBtn.textContent = "Subiendo...";
-
-      const colors = (colorsRaw.length ? colorsRaw : ["Único"]).map(cName => {
-        const key = cName.toLowerCase();
-        return { name: cName, hex: COLOR_MAP[key] || "#94a3b8" };
-      });
-      const sizes = sizesRaw.length ? sizesRaw : ["Único"];
-
-      const finalizeSave = async (imgUrl) => {
+          const finalizeSave = async (imgList) => {
         try {
           if (editId) {
             const idx = products.findIndex(x => String(x.id) === String(editId));
             if (idx !== -1) {
+              const finalImages = (imgList && imgList.length) ? imgList : (products[idx].images || [products[idx].image]);
               const updatedProd = {
                 ...products[idx],
                 audience, name, category, tag, listPrice, fabric, colors, sizes,
-                image: imgUrl || products[idx].image
+                image: finalImages[0],
+                images: finalImages
               };
               if (useCloud) {
                 await db.collection("productos").doc(String(editId)).set(updatedProd);
@@ -515,13 +500,15 @@
               }
               selectedState[String(editId)] = { size: sizes[0], color: colors[0].name };
             }
-            alert("¡Prenda y precio actualizados!");
+            alert("¡Prenda y fotos actualizadas!");
           } else {
             const newId = String(Date.now());
+            const finalImages = (imgList && imgList.length) ? imgList : [PLACEHOLDER_IMG];
             const newProd = {
               id: newId,
               audience, name, category, tag, listPrice,
-              image: imgUrl || PLACEHOLDER_IMG,
+              image: finalImages[0],
+              images: finalImages,
               fabric, colors, sizes, measurements: [],
               createdAt: Date.now()
             };
@@ -541,35 +528,19 @@
           resetAdminForm();
         } catch (err) {
           console.error(err);
-          alert("No se pudo guardar en la nube. Verificá tu conexión o las reglas de Firebase.");
+          alert("No se pudo guardar en la nube. Probá subir menos fotos (máx. 3 o 4).");
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = "+ Publicar prenda";
         }
       };
 
-      if (photoInput.files && photoInput.files[0]) {
-        compressImage(photoInput.files[0], finalizeSave);
+      if (photoInput.files && photoInput.files.length) {
+        compressImages(photoInput.files, finalizeSave);
       } else {
-        finalizeSave(null);
+        finalizeSave([]);
       }
-    }
-
-    async function deleteProduct(id) {
-      if (!confirm("¿Eliminar esta prenda del catálogo?")) return;
-      const strId = String(id);
-      if (useCloud) {
-        try {
-          await db.collection("productos").doc(strId).delete();
-        } catch (err) {
-          alert("Error al eliminar en la nube.");
-        }
-      } else {
-        products = products.filter(p => String(p.id) !== strId);
-        localStorage.setItem("more_products_v2", JSON.stringify(products));
-        renderProducts();
-      }
-    }
+     }
 
     function exportCatalog() {
       const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
@@ -693,13 +664,22 @@
       }).join("");
     }
 
-    function openImageModal(id) {
+        function openImageModal(id) {
       const p = products.find(x => String(x.id) === String(id));
       if (!p) return;
+      const gallery = (p.images && p.images.length) ? p.images : [p.image || PLACEHOLDER_IMG];
       document.getElementById("modal-title").textContent = p.name;
       document.getElementById("modal-note").textContent = p.fabric || "";
       document.getElementById("modal-table").innerHTML = `
-        <img src="${p.image || PLACEHOLDER_IMG}" alt="${p.name}" style="width:100%; max-height:68vh; object-fit:contain; border-radius:10px; display:block;" />
+        <img id="modal-main-img" src="${gallery[0]}" alt="${p.name}" style="width:100%; max-height:60vh; object-fit:contain; border-radius:10px; display:block;" />
+        ${gallery.length > 1 ? `
+          <div style="display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap;">
+            ${gallery.map(src => `
+              <img src="${src}" onclick="document.getElementById('modal-main-img').src=this.src"
+                style="width:56px; height:56px; object-fit:cover; border-radius:8px; cursor:pointer; border:2px solid #cbd5e1;" />
+            `).join("")}
+          </div>
+        ` : ""}
       `;
       document.getElementById("measure-modal").classList.add("open");
     }
