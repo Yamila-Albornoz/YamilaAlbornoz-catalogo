@@ -666,7 +666,7 @@
                   <button class="del-prod-btn" onclick="deleteProduct('${pid}')">🗑️</button>
                 </div>
               ` : ""}
-              <img src="${p.image || PLACEHOLDER_IMG}" alt="${p.name}" loading="lazy" />
+              <img src="${p.image || PLACEHOLDER_IMG}" alt="${p.name}" loading="lazy" onclick="openImageModal('${pid}')" style="cursor:zoom-in;" />
             </div>
             <div class="card-body">
               <div class="card-title">${p.name}</div>
