@@ -216,7 +216,7 @@
         </div>
         <div class="admin-field">
           <label>Foto desde celular / galería</label>
-          <input type="file" id="adm-photo" accept="image/*" />
+          <input type="file" id="adm-photo" accept="image/*" multiple />
         </div>
       </div>
       <div class="admin-btns">
@@ -470,7 +470,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function resetAdminForm() {
+        function resetAdminForm() {
       document.getElementById("adm-edit-id").value = "";
       document.getElementById("adm-name").value = "";
       document.getElementById("adm-price").value = "";
@@ -481,7 +481,38 @@
       document.getElementById("adm-submit-btn").textContent = "+ Publicar prenda";
       document.getElementById("adm-cancel-edit").style.display = "none";
     }
-                const finalizeSave = async (imgList) => {
+
+    function saveProductForm() {
+      const editId = document.getElementById("adm-edit-id").value;
+      const audience = document.getElementById("adm-audience").value;
+      const name = document.getElementById("adm-name").value.trim();
+      const category = document.getElementById("adm-cat").value;
+      const listPrice = Number(document.getElementById("adm-price").value);
+      const tag = document.getElementById("adm-tag").value.trim();
+      const fabric = document.getElementById("adm-fabric").value.trim();
+      const photoInput = document.getElementById("adm-photo");
+      const submitBtn = document.getElementById("adm-submit-btn");
+
+      const sizes = document.getElementById("adm-sizes").value
+        .split(",").map(s => s.trim()).filter(Boolean);
+      const colorNames = document.getElementById("adm-colors").value
+        .split(",").map(c => c.trim()).filter(Boolean);
+
+      if (!name || !listPrice) {
+        alert("Completá al menos el nombre y el precio de lista.");
+        return;
+      }
+
+      const finalSizes = sizes.length ? sizes : ["Único"];
+      const colors = (colorNames.length ? colorNames : ["Único"]).map(c => ({
+        name: c,
+        hex: COLOR_MAP[c.toLowerCase()] || "#94a3b8"
+      }));
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Guardando...";
+
+      const finalizeSave = async (imgList) => {
         try {
           if (editId) {
             const idx = products.findIndex(x => String(x.id) === String(editId));
@@ -489,7 +520,7 @@
               const finalImages = (imgList && imgList.length) ? imgList : (products[idx].images || [products[idx].image]);
               const updatedProd = {
                 ...products[idx],
-                audience, name, category, tag, listPrice, fabric, colors, sizes,
+                audience, name, category, tag, listPrice, fabric, colors, sizes: finalSizes,
                 image: finalImages[0],
                 images: finalImages
               };
@@ -498,7 +529,7 @@
               } else {
                 products[idx] = updatedProd;
               }
-              selectedState[String(editId)] = { size: sizes[0], color: colors[0].name };
+              selectedState[String(editId)] = { size: finalSizes[0], color: colors[0].name };
             }
             alert("¡Prenda y fotos actualizadas!");
           } else {
@@ -509,7 +540,7 @@
               audience, name, category, tag, listPrice,
               image: finalImages[0],
               images: finalImages,
-              fabric, colors, sizes, measurements: [],
+              fabric, colors, sizes: finalSizes, measurements: [],
               createdAt: Date.now()
             };
             if (useCloud) {
@@ -539,6 +570,22 @@
         compressImages(photoInput.files, finalizeSave);
       } else {
         finalizeSave([]);
+      }
+    }
+
+    async function deleteProduct(id) {
+      if (!confirm("¿Seguro que querés eliminar esta prenda?")) return;
+      try {
+        if (useCloud) {
+          await db.collection("productos").doc(String(id)).delete();
+        } else {
+          products = products.filter(p => String(p.id) !== String(id));
+          localStorage.setItem("more_products_v2", JSON.stringify(products));
+          renderProducts();
+        }
+      } catch (err) {
+        console.error(err);
+        alert("No se pudo eliminar la prenda.");
       }
     }
 
