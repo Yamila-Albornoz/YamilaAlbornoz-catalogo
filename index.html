@@ -481,7 +481,7 @@
       document.getElementById("adm-submit-btn").textContent = "+ Publicar prenda";
       document.getElementById("adm-cancel-edit").style.display = "none";
     }
-          const finalizeSave = async (imgList) => {
+                const finalizeSave = async (imgList) => {
         try {
           if (editId) {
             const idx = products.findIndex(x => String(x.id) === String(editId));
@@ -540,7 +540,7 @@
       } else {
         finalizeSave([]);
       }
-     }
+    }
 
     function exportCatalog() {
       const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
