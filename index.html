@@ -692,6 +692,19 @@
         `;
       }).join("");
     }
+      }).join("");
+    }
+
+    function openImageModal(id) {
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p) return;
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-note").textContent = p.fabric || "";
+      document.getElementById("modal-table").innerHTML = `
+        <img src="${p.image || PLACEHOLDER_IMG}" alt="${p.name}" style="width:100%; max-height:68vh; object-fit:contain; border-radius:10px; display:block;" />
+      `;
+      document.getElementById("measure-modal").classList.add("open");
+    }
 
     function openProductMeasures(id) {
       const p = products.find(x => String(x.id) === String(id));
