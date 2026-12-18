@@ -344,52 +344,7 @@
       "gris": "#64748b", "amarillo": "#facc15", "naranja": "#f97316"
     };
 
-    const DEFAULT_PRODUCTS = [],
-        createdAt: 4
-      },
-      {
-        id: "2",
-        audience: "Hombre",
-        name: "Remera Algodón Peinado Clásica",
-        category: "Remeras y Chombas",
-        tag: "Top Ventas",
-        listPrice: 24000,
-        image: PLACEHOLDER_IMG,
-        fabric: "Algodón 24/1 cuello redondo reforzado, no achica al lavar.",
-        colors: [{ name: "Blanco", hex: "#ffffff" }, { name: "Negro", hex: "#111827" }, { name: "Azul Marino", hex: "#1e3a8a" }],
-        sizes: ["S", "M", "L", "XL", "XXL"],
-        measurements: [],
-        createdAt: 3
-      },
-      {
-        id: "3",
-        audience: "Hombre",
-        name: "Jean Clásico Corte Recto",
-        category: "Pantalones y Jeans",
-        tag: "",
-        listPrice: 54000,
-        image: PLACEHOLDER_IMG,
-        fabric: "Denim con 2% elastano para mayor comodidad diaria.",
-        colors: [{ name: "Azul", hex: "#2563eb" }, { name: "Negro", hex: "#111827" }],
-        sizes: ["40", "42", "44", "46"],
-        measurements: [],
-        createdAt: 2
-      },
-      {
-        id: "4",
-        audience: "Niños",
-        name: "Conjunto Buzo + Jogger Frisa",
-        category: "Conjuntos y Bebés",
-        tag: "Nuevo",
-        listPrice: 36000,
-        image: PLACEHOLDER_IMG,
-        fabric: "Algodón con frisa suave por dentro, cintura elastizada con cordón.",
-        colors: [{ name: "Gris", hex: "#64748b" }, { name: "Rosa", hex: "#f472b6" }, { name: "Azul", hex: "#2563eb" }],
-        sizes: ["4", "6", "8", "10", "12"],
-        measurements: [],
-        createdAt: 1
-      }
-    ];
+    const DEFAULT_PRODUCTS = [];
     let db = null;
     let useCloud = false;
     let products = JSON.parse(localStorage.getItem("more_products_v2") || "null") || DEFAULT_PRODUCTS;
