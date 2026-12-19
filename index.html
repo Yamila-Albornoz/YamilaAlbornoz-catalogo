@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Yamila Albornoz — Mujer, Hombre y Niños</title>
- <style>
+  <title>Yamila Albornoz — Mujer, Hombre y Niños</title>
+  <style>
     :root {
       --bg: #fdf8fa;
       --card: #ffffff;
@@ -35,16 +35,12 @@
     .brand-badge {
       width: 40px; height: 40px; border-radius: 50%;
       border: 1.5px solid #0f172a; display: flex; align-items: center; justify-content: center;
-      font-family: Georgia, serif; font-weight: 800; font-size: 1.15rem; color: #0f172a;
-      background: rgba(255,255,255,0.5);
+      font-family: Georgia, serif; font-weight: 800; font-size: 0.95rem; color: #0f172a;
+      background: #fce7f3;
     }
     .brand-text h1 {
-      font-family: Georgia, serif; font-size: 1.38rem; font-weight: 800;
-      letter-spacing: 2px; color: #0f172a; line-height: 1;
-    }
-    .brand-text span {
-      font-size: 0.72rem; letter-spacing: 2.5px; text-transform: uppercase;
-      color: #0f172a; display: block; margin-top: 3px; font-weight: 600;
+      font-family: Georgia, serif; font-size: 1rem; font-weight: 800;
+      letter-spacing: 1.5px; color: #0f172a; line-height: 1;
     }
 
     .header-actions { display: flex; gap: 6px; align-items: center; }
@@ -57,13 +53,13 @@
       padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
     .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
-
     .audience-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .aud-btn {
       background: #fff; border: 1.5px solid var(--border); color: var(--text);
       padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: center;
     }
     .aud-btn.active { background: var(--pink-bg); border-color: #0f172a; color: #0f172a; }
+
     .admin-panel {
       display: none; background: #fff; border: 2px solid #0f172a;
       border-radius: 14px; padding: 16px; margin-bottom: 20px;
@@ -91,14 +87,17 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; position: relative; }
+    .card.out-of-stock { opacity: 0.82; }
     .thumb { height: 205px; background: #f1f5f9; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .thumb img { width: 100%; height: 100%; object-fit: cover; }
     .badge-top { position: absolute; top: 10px; left: 10px; background: rgba(15, 23, 42, 0.85); color: #fff; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
     .badge-tag { position: absolute; top: 10px; right: 10px; background: var(--accent); color: #fff; font-size: 0.68rem; padding: 3px 9px; border-radius: 999px; font-weight: 700; }
+    .badge-soldout { position: absolute; inset: 0; background: rgba(15, 23, 42, 0.45); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; letter-spacing: 1px; pointer-events: none; }
 
-    .admin-card-bar { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; }
+    .admin-card-bar { position: absolute; bottom: 8px; left: 8px; right: 8px; display: flex; justify-content: space-between; gap: 6px; z-index: 5; }
     .edit-price-btn { background: #0284c7; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
     .del-prod-btn { background: #dc2626; color: #fff; border: none; padding: 5px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
+
     .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-title { font-size: 1rem; font-weight: 700; }
     .card-fabric { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
@@ -110,6 +109,13 @@
     .sizes { display: flex; gap: 6px; flex-wrap: wrap; }
     .size-btn { border: 1px solid var(--border); background: #f8fafc; padding: 4px 9px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .size-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .size-btn.no-stock { text-decoration: line-through; opacity: 0.48; }
+    .stock-pill { font-size: 0.75rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .stock-ok { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .stock-low { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
+    .stock-out { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .quick-stock-btns { display: inline-flex; gap: 4px; }
+    .q-stock-btn { background: #0f172a; color: #fff; border: none; border-radius: 4px; padding: 2px 7px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
 
     .price-box { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 2px; }
     .price-cash { font-size: 1.12rem; font-weight: 800; color: var(--green); }
@@ -118,6 +124,7 @@
     .card-actions { display: flex; gap: 6px; margin-top: 6px; }
     .btn-measure { flex: 1; padding: 9px; border: 1px solid var(--border); background: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
     .btn-select { flex: 1.4; padding: 9px; border: none; background: var(--primary); color: #fff; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .btn-select:disabled { background: #94a3b8; cursor: not-allowed; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
@@ -142,6 +149,7 @@
     .total-row { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .total-final { display: flex; justify-content: space-between; font-size: 1.08rem; font-weight: 800; border-top: 1px solid var(--border); padding-top: 6px; margin-top: 4px; }
     .wa-btn { margin-top: 10px; width: 100%; background: var(--whatsapp); color: #fff; border: none; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; }
+    .wa-btn:disabled { opacity: 0.6; cursor: not-allowed; }
     .clear-btn { margin-top: 6px; width: 100%; background: transparent; color: var(--muted); border: 1px solid var(--border); padding: 7px; border-radius: 8px; font-size: 0.78rem; cursor: pointer; }
   </style>
 </head>
@@ -149,10 +157,10 @@
 
   <header>
     <div class="brand-logo">
-  <div class="brand-badge" style="font-size: 0.95rem; background: #fce7f3; color: #0f172a; border: 1.5px solid #0f172a;">YA</div>
-  <div class="brand-text">
-    <h1 style="font-size: 1rem; letter-spacing: 1.5px; color: #0f172a;">YAMILA ALBORNOZ</h1>
-  </div>
+      <div class="brand-badge">YA</div>
+      <div class="brand-text">
+        <h1>YAMILA ALBORNOZ</h1>
+      </div>
     </div>
     <div class="header-actions">
       <button class="icon-btn" onclick="openGeneralGuide()">📏 Talles</button>
@@ -211,11 +219,15 @@
           <input type="text" id="adm-colors" value="Negro, Blanco, Azul" />
         </div>
         <div class="admin-field">
+          <label>Stock por Color-Talle (opcional)</label>
+          <input type="text" id="adm-stock" placeholder="Ej. Negro-S: 2, Negro-M: 1" />
+        </div>
+        <div class="admin-field">
           <label>Descripción de tela y calce</label>
           <input type="text" id="adm-fabric" placeholder="Ej. Algodón peinado 24/1" />
         </div>
         <div class="admin-field">
-          <label>Foto desde celular / galería</label>
+          <label>Fotos desde celular (hasta 4)</label>
           <input type="file" id="adm-photo" accept="image/*" multiple />
         </div>
       </div>
@@ -227,6 +239,7 @@
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importCatalog(event)" />
       </div>
     </div>
+
     <div class="audience-tabs">
       <button class="aud-btn active" onclick="setAudience('Todos', this)">Todo</button>
       <button class="aud-btn" onclick="setAudience('Mujer', this)">Mujer</button>
@@ -276,7 +289,6 @@
 
     <div class="grid" id="product-grid"></div>
   </div>
-
   <div class="modal-backdrop" id="measure-modal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -311,20 +323,18 @@
         </select>
       </div>
       <div class="total-box" id="total-box"></div>
-      <button class="wa-btn" onclick="sendWhatsApp()">📲 Enviar pedido por WhatsApp</button>
+      <button class="wa-btn" id="wa-send-btn" onclick="sendWhatsApp()">📲 Enviar pedido por WhatsApp</button>
       <button class="clear-btn" onclick="clearCart()">Vaciar carrito</button>
     </div>
   </div>
-    <script>
-    const CDN_BASE = "https://www.gstatic." + "com/firebasejs/10.12.2/";
-    document.write('<script src="' + CDN_BASE + 'firebase-app-compat.js"><\/script>');
-    document.write('<script src="' + CDN_BASE + 'firebase-firestore-compat.js"><\/script>');
-  </script>
+
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
 
   <script>
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyCxRPnCULKW9ggbu4qJTsicHphU5xr0pFM",
-      authDomain: "yamila-albornoz." + "firebaseapp.com",
+      authDomain: "https://firebaseapp.com",
       projectId: "yamila-albornoz",
       storageBucket: "yamila-albornoz.firebasestorage.app",
       messagingSenderId: "820321164004",
@@ -336,10 +346,10 @@
     const ADMIN_PIN = "More77";
     const CASH_DISCOUNT = 0.20;
 
-    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300'><rect width='100%' height='100%' fill='%23fce7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%230f172a'>Yami Albornoz</text></svg>";
+    const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300'><rect width='100%' height='100%' fill='%23fce7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%230f172a'>Yamila Albornoz</text></svg>";
     const COLOR_MAP = {
       "negro": "#111827", "blanco": "#ffffff", "rosa": "#f472b6", "fucsia": "#db2777",
-      "bordó": "#7f1d1d", "rojo": "#dc2626", "verde": "#15803d", "azul": "#2563eb",
+      "bordó": "#7f1d1d", "bordo": "#7f1d1d", "rojo": "#dc2626", "verde": "#15803d", "azul": "#2563eb",
       "azul marino": "#1e3a8a", "celeste": "#7dd3fc", "beige": "#d6d3d1", "crudo": "#fef3c7",
       "gris": "#64748b", "amarillo": "#facc15", "naranja": "#f97316"
     };
@@ -361,7 +371,7 @@
         firebase.initializeApp(FIREBASE_CONFIG);
         db = firebase.firestore();
         useCloud = true;
-        statusBadge.textContent = "🟢 Conectado a Firebase (Tus clientas ven los cambios en vivo)";
+        statusBadge.textContent = "🟢 Conectado a Firebase (Tus clientas ven los cambios y el stock en vivo)";
         statusBadge.style.background = "#dcfce7";
         statusBadge.style.color = "#15803d";
 
@@ -374,6 +384,7 @@
           }
           syncSelectedState();
           renderProducts();
+          renderCart();
         }, (err) => {
           console.error("Error leyendo Firestore:", err);
           statusBadge.textContent = "⚠️ Error de permisos en Firebase (revisá las Reglas)";
@@ -382,17 +393,81 @@
         console.error(e);
       }
     } else {
-      statusBadge.textContent = "🟡 Modo local: pegá tu FIREBASE_CONFIG en el código para sincronizar en la nube";
+      statusBadge.textContent = "🟡 Modo local: configurá FIREBASE_CONFIG para sincronizar en la nube";
+    }
+    function stockKey(color, size) {
+      return `${(color || "Único").trim()}-${(size || "Único").trim()}`;
+    }
+
+    function getVariantStock(product, color, size) {
+      if (!product || !product.stock) return 99;
+      const key = stockKey(color, size);
+      if (Object.prototype.hasOwnProperty.call(product.stock, key)) {
+        return Math.max(0, Number(product.stock[key]) || 0);
+      }
+      return 0;
+    }
+
+    function getTotalProductStock(product) {
+      if (!product || !product.stock) return 99;
+      return Object.values(product.stock).reduce((acc, n) => acc + Math.max(0, Number(n) || 0), 0);
+    }
+
+    function parseStockInput(rawText, colors, sizes, existingStock) {
+      const result = {};
+      colors.forEach(c => {
+        sizes.forEach(s => {
+          const k = stockKey(c.name, s);
+          result[k] = existingStock && Object.prototype.hasOwnProperty.call(existingStock, k)
+            ? Math.max(0, Number(existingStock[k]) || 0)
+            : 1;
+        });
+      });
+
+      if (!rawText || !rawText.trim()) return result;
+
+      rawText.split(",").forEach(entry => {
+        const parts = entry.split(":");
+        if (parts.length !== 2) return;
+        const label = parts[0].trim();
+        const qty = Math.max(0, parseInt(parts[1].trim(), 10));
+        if (Number.isNaN(qty)) return;
+
+        const matchingKey = Object.keys(result).find(k => k.toLowerCase() === label.toLowerCase());
+        if (matchingKey) {
+          result[matchingKey] = qty;
+        } else {
+          result[label] = qty;
+        }
+      });
+
+      return result;
+    }
+
+    function formatStockInput(stockObj) {
+      if (!stockObj) return "";
+      return Object.entries(stockObj).map(([k, v]) => `${k}: ${v}`).join(", ");
     }
 
     function syncSelectedState() {
       products.forEach(p => {
         const pid = String(p.id);
         if (!selectedState[pid]) {
-          selectedState[pid] = {
-            size: (p.sizes && p.sizes[0]) || "Único",
-            color: (p.colors && p.colors[0] && p.colors[0].name) || "Único"
-          };
+          let initialColor = (p.colors && p.colors[0] && p.colors[0].name) || "Único";
+          let initialSize = (p.sizes && p.sizes[0]) || "Único";
+
+          if (p.stock) {
+            outer: for (const c of (p.colors || [])) {
+              for (const s of (p.sizes || [])) {
+                if (getVariantStock(p, c.name, s) > 0) {
+                  initialColor = c.name;
+                  initialSize = s;
+                  break outer;
+                }
+              }
+            }
+          }
+          selectedState[pid] = { size: initialSize, color: initialColor };
         }
       });
     }
@@ -424,7 +499,31 @@
       renderProducts();
     }
 
-        function compressImages(files, callback) {
+    async function adjustStockQuick(id, delta) {
+      const pid = String(id);
+      const idx = products.findIndex(x => String(x.id) === pid);
+      if (idx === -1) return;
+      const p = products[idx];
+      const st = selectedState[pid] || { size: p.sizes[0], color: p.colors[0].name };
+      const k = stockKey(st.color, st.size);
+
+      const currentStock = p.stock ? { ...p.stock } : parseStockInput("", p.colors, p.sizes, null);
+      currentStock[k] = Math.max(0, (Number(currentStock[k]) || 0) + delta);
+
+      if (useCloud) {
+        try {
+          await db.collection("productos").doc(pid).update({ stock: currentStock });
+        } catch (err) {
+          console.error(err);
+          alert("No se pudo actualizar el stock en Firebase.");
+        }
+      } else {
+        products[idx] = { ...p, stock: currentStock };
+        localStorage.setItem("more_products_v2", JSON.stringify(products));
+        renderProducts();
+      }
+    }
+    function compressImages(files, callback) {
       if (!files || !files.length) return callback([]);
       const results = [];
       let done = 0;
@@ -461,6 +560,7 @@
       document.getElementById("adm-tag").value = p.tag || "";
       document.getElementById("adm-sizes").value = p.sizes.join(", ");
       document.getElementById("adm-colors").value = p.colors.map(c => c.name).join(", ");
+      document.getElementById("adm-stock").value = formatStockInput(p.stock);
       document.getElementById("adm-fabric").value = p.fabric;
 
       document.getElementById("adm-form-title").textContent = "✏️ Editando prenda: " + p.name;
@@ -470,11 +570,12 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-        function resetAdminForm() {
+    function resetAdminForm() {
       document.getElementById("adm-edit-id").value = "";
       document.getElementById("adm-name").value = "";
       document.getElementById("adm-price").value = "";
       document.getElementById("adm-tag").value = "";
+      document.getElementById("adm-stock").value = "";
       document.getElementById("adm-fabric").value = "";
       document.getElementById("adm-photo").value = "";
       document.getElementById("adm-form-title").textContent = "⚙️ Cargar nueva prenda · MORE";
@@ -489,21 +590,20 @@
       const category = document.getElementById("adm-cat").value;
       const listPrice = Number(document.getElementById("adm-price").value);
       const tag = document.getElementById("adm-tag").value.trim();
+      const stockRaw = document.getElementById("adm-stock").value;
       const fabric = document.getElementById("adm-fabric").value.trim();
       const photoInput = document.getElementById("adm-photo");
       const submitBtn = document.getElementById("adm-submit-btn");
 
-      const sizes = document.getElementById("adm-sizes").value
-        .split(",").map(s => s.trim()).filter(Boolean);
-      const colorNames = document.getElementById("adm-colors").value
-        .split(",").map(c => c.trim()).filter(Boolean);
+      const sizesRaw = document.getElementById("adm-sizes").value.split(",").map(s => s.trim()).filter(Boolean);
+      const colorNames = document.getElementById("adm-colors").value.split(",").map(c => c.trim()).filter(Boolean);
 
       if (!name || !listPrice) {
         alert("Completá al menos el nombre y el precio de lista.");
         return;
       }
 
-      const finalSizes = sizes.length ? sizes : ["Único"];
+      const sizes = sizesRaw.length ? sizesRaw : ["Único"];
       const colors = (colorNames.length ? colorNames : ["Único"]).map(c => ({
         name: c,
         hex: COLOR_MAP[c.toLowerCase()] || "#94a3b8"
@@ -518,9 +618,10 @@
             const idx = products.findIndex(x => String(x.id) === String(editId));
             if (idx !== -1) {
               const finalImages = (imgList && imgList.length) ? imgList : (products[idx].images || [products[idx].image]);
+              const stock = parseStockInput(stockRaw, colors, sizes, products[idx].stock);
               const updatedProd = {
                 ...products[idx],
-                audience, name, category, tag, listPrice, fabric, colors, sizes: finalSizes,
+                audience, name, category, tag, listPrice, fabric, colors, sizes, stock,
                 image: finalImages[0],
                 images: finalImages
               };
@@ -529,18 +630,17 @@
               } else {
                 products[idx] = updatedProd;
               }
-              selectedState[String(editId)] = { size: finalSizes[0], color: colors[0].name };
+              selectedState[String(editId)] = { size: sizes[0], color: colors[0].name };
             }
-            alert("¡Prenda y fotos actualizadas!");
+            alert("¡Prenda, stock y fotos actualizadas!");
           } else {
             const newId = String(Date.now());
             const finalImages = (imgList && imgList.length) ? imgList : [PLACEHOLDER_IMG];
+            const stock = parseStockInput(stockRaw, colors, sizes, null);
             const newProd = {
-              id: newId,
-              audience, name, category, tag, listPrice,
-              image: finalImages[0],
-              images: finalImages,
-              fabric, colors, sizes: finalSizes, measurements: [],
+              id: newId, audience, name, category, tag, listPrice,
+              image: finalImages[0], images: finalImages,
+              fabric, colors, sizes, stock, measurements: [],
               createdAt: Date.now()
             };
             if (useCloud) {
@@ -548,7 +648,7 @@
             } else {
               products.unshift(newProd);
             }
-            alert("¡Prenda publicada!");
+            alert("¡Prenda publicada con control de stock!");
           }
 
           if (!useCloud) {
@@ -625,7 +725,6 @@
       };
       reader.readAsText(file);
     }
-
     function setAudience(aud, btn) {
       currentAudience = aud;
       document.querySelectorAll(".aud-btn").forEach(b => b.classList.remove("active"));
@@ -649,6 +748,7 @@
       selectedState[String(id)].size = size;
       renderProducts();
     }
+
     function renderProducts() {
       const q = document.getElementById("search").value.toLowerCase().trim();
       const sizeFilter = document.getElementById("size-filter").value;
@@ -673,14 +773,34 @@
         const st = selectedState[pid] || { size: p.sizes[0], color: p.colors[0].name };
         const audLabel = p.audience ? p.audience + " · " : "";
 
+        const variantStock = getVariantStock(p, st.color, st.size);
+        const totalStock = getTotalProductStock(p);
+        const hasTrackedStock = Boolean(p.stock);
+
+        let stockHtml = "";
+        if (hasTrackedStock) {
+          if (variantStock <= 0) {
+            stockHtml = `<div class="stock-pill stock-out"><span>❌ Sin stock en ${st.color} (${st.size})</span>${isAdmin ? `<span class="quick-stock-btns"><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', 1)">+1</button></span>` : ""}</div>`;
+          } else if (variantStock <= 2) {
+            stockHtml = `<div class="stock-pill stock-low"><span>⚡ ¡Últimas ${variantStock} u.! (${st.color} · ${st.size})</span>${isAdmin ? `<span class="quick-stock-btns"><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', -1)">-1</button><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', 1)">+1</button></span>` : ""}</div>`;
+          } else {
+            stockHtml = `<div class="stock-pill stock-ok"><span>✅ Disponible (${variantStock} u.)</span>${isAdmin ? `<span class="quick-stock-btns"><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', -1)">-1</button><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', 1)">+1</button></span>` : ""}</div>`;
+          }
+        } else if (isAdmin) {
+          stockHtml = `<div class="stock-pill stock-ok"><span>Stock libre</span><span class="quick-stock-btns"><button class="q-stock-btn" onclick="adjustStockQuick('${pid}', 0)">Activar</button></span></div>`;
+        }
+
+        const isOut = hasTrackedStock && variantStock <= 0;
+
         return `
-          <div class="card">
+          <div class="card ${hasTrackedStock && totalStock <= 0 ? "out-of-stock" : ""}">
             <div class="thumb">
               <span class="badge-top">${audLabel}${p.category}</span>
               ${p.tag ? `<span class="badge-tag">${p.tag}</span>` : ""}
+              ${hasTrackedStock && totalStock <= 0 ? `<div class="badge-soldout">AGOTADO</div>` : ""}
               ${isAdmin ? `
                 <div class="admin-card-bar">
-                  <button class="edit-price-btn" onclick="startEditProduct('${pid}')">✏️ Editar / Precio</button>
+                  <button class="edit-price-btn" onclick="startEditProduct('${pid}')">✏️ Editar / Stock</button>
                   <button class="del-prod-btn" onclick="deleteProduct('${pid}')">🗑️</button>
                 </div>
               ` : ""}
@@ -695,23 +815,29 @@
               </div>
               <div class="label-mini">Talle</div>
               <div class="sizes">
-                ${p.sizes.map(s => `<button class="size-btn ${st.size === s ? "selected" : ""}" onclick="pickSize('${pid}', '${s}')">${s}</button>`).join("")}
+                ${p.sizes.map(s => {
+                  const sStock = getVariantStock(p, st.color, s);
+                  const noStockClass = hasTrackedStock && sStock <= 0 ? "no-stock" : "";
+                  return `<button class="size-btn ${st.size === s ? "selected" : ""} ${noStockClass}" onclick="pickSize('${pid}', '${s}')">${s}</button>`;
+                }).join("")}
               </div>
+              ${stockHtml}
               <div class="price-box">
                 <div class="price-cash">${formatARS(cashPrice)} <span>-20% Transf/Efvo</span></div>
                 <div class="price-list">Precio lista / cuotas: ${formatARS(p.listPrice)}</div>
               </div>
               <div class="card-actions">
                 <button class="btn-measure" onclick="openProductMeasures('${pid}')">📏 Medidas</button>
-                <button class="btn-select" onclick="addToCart('${pid}')">+ Agregar</button>
+                <button class="btn-select" ${isOut ? "disabled" : ""} onclick="addToCart('${pid}')">
+                  ${isOut ? "Sin stock" : "+ Agregar"}
+                </button>
               </div>
             </div>
           </div>
         `;
       }).join("");
     }
-
-        function openImageModal(id) {
+    function openImageModal(id) {
       const p = products.find(x => String(x.id) === String(id));
       if (!p) return;
       const gallery = (p.images && p.images.length) ? p.images : [p.image || PLACEHOLDER_IMG];
@@ -780,11 +906,27 @@
     function closeModal() {
       document.getElementById("measure-modal").classList.remove("open");
     }
+
     function addToCart(id) {
       const pid = String(id);
       const p = products.find(x => String(x.id) === pid);
+      if (!p) return;
       const st = selectedState[pid];
+      const available = getVariantStock(p, st.color, st.size);
+
+      if (p.stock && available <= 0) {
+        alert("Lo sentimos, esta combinación de color y talle se quedó sin stock.");
+        return;
+      }
+
       const found = cart.find(i => String(i.id) === pid && i.size === st.size && i.color === st.color);
+      const currentInCart = found ? found.qty : 0;
+
+      if (p.stock && currentInCart + 1 > available) {
+        alert(`Solo quedan ${available} unidad(es) disponibles en ${st.color} talle ${st.size}.`);
+        return;
+      }
+
       if (found) found.qty += 1;
       else cart.push({ id: pid, name: p.name, listPrice: p.listPrice, size: st.size, color: st.color, qty: 1 });
       saveCart();
@@ -792,8 +934,22 @@
     }
 
     function changeQty(idx, delta) {
-      cart[idx].qty += delta;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      const item = cart[idx];
+      if (!item) return;
+
+      if (delta > 0) {
+        const p = products.find(x => String(x.id) === String(item.id));
+        if (p && p.stock) {
+          const available = getVariantStock(p, item.color, item.size);
+          if (item.qty + delta > available) {
+            alert(`Stock máximo disponible: ${available} unidad(es).`);
+            return;
+          }
+        }
+      }
+
+      item.qty += delta;
+      if (item.qty <= 0) cart.splice(idx, 1);
       saveCart();
     }
 
@@ -852,15 +1008,60 @@
       if (forceOpen === true) el.classList.add("open");
       else el.classList.toggle("open");
     }
-
-        function abrirWhatsAppSeguro(texto) {
-      const base = "https://" + "wa.me" + "/";
-      const url = base + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
+    function abrirWhatsAppSeguro(texto) {
+      const url = "https://wa.me" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(texto);
       window.location.href = url;
     }
 
-        function sendWhatsApp() {
+    async function deductStockInCloud(orderItems) {
+      if (!useCloud || !db) return;
+
+      await db.runTransaction(async (transaction) => {
+        const docsToUpdate = [];
+
+        for (const item of orderItems) {
+          const ref = db.collection("productos").doc(String(item.id));
+          const snap = await transaction.get(ref);
+          if (!snap.exists) continue;
+
+          const data = snap.data();
+          if (!data.stock) continue;
+
+          const key = stockKey(item.color, item.size);
+          const currentQty = Math.max(0, Number(data.stock[key]) || 0);
+
+          if (currentQty < item.qty) {
+            throw new Error(`Sin stock suficiente para "${item.name}" (${item.color} - Talle ${item.size}). Quedan ${currentQty} u.`);
+          }
+
+          const updatedStock = { ...data.stock, [key]: currentQty - item.qty };
+          docsToUpdate.push({ ref, updatedStock });
+        }
+
+        for (const entry of docsToUpdate) {
+          transaction.update(entry.ref, { stock: entry.updatedStock });
+        }
+      });
+    }
+
+    function deductStockLocally(orderItems) {
+      for (const item of orderItems) {
+        const idx = products.findIndex(p => String(p.id) === String(item.id));
+        if (idx === -1 || !products[idx].stock) continue;
+        const key = stockKey(item.color, item.size);
+        const currentQty = Math.max(0, Number(products[idx].stock[key]) || 0);
+        if (currentQty < item.qty) {
+          throw new Error(`Sin stock suficiente para "${item.name}" (${item.color} - Talle ${item.size}).`);
+        }
+        products[idx].stock[key] = currentQty - item.qty;
+      }
+      localStorage.setItem("more_products_v2", JSON.stringify(products));
+      renderProducts();
+    }
+
+    async function sendWhatsApp() {
       if (!cart.length) return alert("Agregá al menos una prenda primero.");
+      const sendBtn = document.getElementById("wa-send-btn");
       const clientName = document.getElementById("client-name").value.trim() || "Cliente";
       const delivery = document.getElementById("delivery-method").value;
       const payment = document.getElementById("payment-method").value;
@@ -873,9 +1074,27 @@
       const finalTotal = subtotalList - discount + shipping;
 
       const lines = cart.map(i => `• ${i.qty}x ${i.name} | Color: ${i.color} | Talle: ${i.size}`);
-      const msg = `Hola Yami Albornoz! Soy *${clientName}* y quiero hacer este pedido:\n\n${lines.join("\n")}\n\n*Entrega:* ${delivery}\n*Pago:* ${payment}\n*Total estimado:* ${formatARS(finalTotal)}`;
+      const msg = `Hola Yami Albornoz! Soy *${clientName}* y quiero hacer este pedido:\n\n${lines.join("\n")}\n\n*Entrega:* ${delivery}\n*Pago:* ${payment}\n*Total estimado:* ${formatARS(finalTotal)}\n\n_(Reserva sujeta a confirmación de pago dentro de las próximas 2 horas)_`;
 
-      abrirWhatsAppSeguro(msg);
+      sendBtn.disabled = true;
+      sendBtn.textContent = "Reservando stock...";
+
+      try {
+        if (useCloud) {
+          await deductStockInCloud(cart);
+        } else {
+          deductStockLocally(cart);
+        }
+
+        clearCart();
+        toggleCart(false);
+        abrirWhatsAppSeguro(msg);
+      } catch (err) {
+        alert(err.message || "No se pudo reservar el stock. Verificá las cantidades.");
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "📲 Enviar pedido por WhatsApp";
+      }
     }
 
     renderProducts();
