@@ -420,6 +420,16 @@
         firebase.initializeApp(FIREBASE_CONFIG);
         db = firebase.firestore();
         useCloud = true;
+                firebase.auth().onAuthStateChanged((user) => {
+          isAdmin = Boolean(user);
+          const panel = document.getElementById("admin-panel");
+          if (isAdmin) {
+            panel.classList.add("open");
+          } else {
+            panel.classList.remove("open");
+          }
+          renderProducts();
+        });
         statusBadge.textContent = "🟢 Conectado a Firebase (Tus clientas ven los cambios y el stock en vivo)";
         statusBadge.style.background = "#dcfce7";
         statusBadge.style.color = "#15803d";
@@ -527,25 +537,26 @@
       return "$" + Math.round(num).toLocaleString("es-AR");
     }
     function toggleAdminAuth() {
+        async function toggleAdminAuth() {
       if (isAdmin) {
         document.getElementById("admin-panel").classList.toggle("open");
         return;
       }
-      const pin = prompt("Ingresá la clave de administrador de MORE:");
-      if (pin === ADMIN_PIN) {
-        isAdmin = true;
-        document.getElementById("admin-panel").classList.add("open");
-        renderProducts();
-      } else if (pin !== null) {
-        alert("Clave incorrecta.");
+      const email = prompt("Correo de administrador:");
+      if (!email) return;
+      const pass = prompt("Contraseña:");
+      if (!pass) return;
+
+      try {
+        await firebase.auth().signInWithEmailAndPassword(email.trim(), pass);
+      } catch (err) {
+        alert("Correo o contraseña incorrectos.");
       }
     }
 
-    function logoutAdmin() {
-      isAdmin = false;
+    async function logoutAdmin() {
       resetAdminForm();
-      document.getElementById("admin-panel").classList.remove("open");
-      renderProducts();
+      await firebase.auth().signOut();
     }
 
     async function adjustStockQuick(id, delta) {
