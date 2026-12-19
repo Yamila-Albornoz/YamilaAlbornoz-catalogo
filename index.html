@@ -328,8 +328,11 @@
     </div>
   </div>
 
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
+      <script>
+    const CDN_BASE = "https://www.gstatic." + "com/firebasejs/10.12.2/";
+    document.write('<script src="' + CDN_BASE + 'firebase-app-compat.js"><\/script>');
+    document.write('<script src="' + CDN_BASE + 'firebase-firestore-compat.js"><\/script>');
+      </script>
 
   <script>
     const FIREBASE_CONFIG = {
