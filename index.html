@@ -186,9 +186,14 @@
             <option value="Niños">Niños / Bebés</option>
           </select>
         </div>
-        <div class="admin-field">
-          <label>Nombre de la prenda *</label>
-          <input type="text" id="adm-name" placeholder="Ej. Remera Algodón / Vestido" />
+                <div class="admin-field">
+          <label>Colores (escribí o elegí en la paleta)</label>
+          <input type="text" id="adm-colors" value="Negro, Blanco, Azul" placeholder="Ej. Camel, Negro" />
+          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <input type="color" id="adm-color-picker" value="#c19a6b" style="width:42px; height:34px; padding:2px; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer;" title="Elegir color en paleta" />
+            <input type="text" id="adm-color-custom-name" placeholder="Nombre del tono (ej. Camel)" style="flex:1; padding:7px; font-size:0.8rem;" />
+            <button type="button" class="btn-sec" onclick="addCustomColorFromPicker()" style="padding:7px 10px; font-size:0.78rem; white-space:nowrap;">+ Sumar</button>
+          </div>
         </div>
         <div class="admin-field">
           <label>Categoría</label>
@@ -350,12 +355,54 @@
     const CASH_DISCOUNT = 0.20;
 
     const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300'><rect width='100%' height='100%' fill='%23fce7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%230f172a'>Yamila Albornoz</text></svg>";
-    const COLOR_MAP = {
-      "negro": "#111827", "blanco": "#ffffff", "rosa": "#f472b6", "fucsia": "#db2777",
-      "bordó": "#7f1d1d", "bordo": "#7f1d1d", "rojo": "#dc2626", "verde": "#15803d", "azul": "#2563eb",
-      "azul marino": "#1e3a8a", "celeste": "#7dd3fc", "beige": "#d6d3d1", "crudo": "#fef3c7",
-      "gris": "#64748b", "amarillo": "#facc15", "naranja": "#f97316"
+        const COLOR_MAP = {
+      "negro": "#111827", "blanco": "#ffffff", "off white": "#f8fafc", "hueso": "#f5f5dc",
+      "manteca": "#fffdd0", "crudo": "#fef3c7", "natural": "#faf5e6", "arena": "#e5d3b3",
+      "beige": "#d6d3d1", "nude": "#e3bc9a", "vison": "#a89f91", "visón": "#a89f91",
+      "camel": "#c19a6b", "tostado": "#b8860b", "suela": "#a0522d", "avellana": "#8b6c5c",
+      "marrón": "#6f4e37", "marron": "#6f4e37", "chocolate": "#4e342e",
+      "terracota": "#c04000", "oxido": "#b7410e", "óxido": "#b7410e", "cobre": "#b87333",
+      "mostaza": "#d97706", "amarillo": "#facc15", "naranja": "#f97316", "coral": "#ff7f50",
+      "salmon": "#fa8072", "salmón": "#fa8072", "durazno": "#ffdab9",
+      "rosa": "#f472b6", "rosa viejo": "#d8a4b0", "chicle": "#ff69b4", "fucsia": "#db2777",
+      "magenta": "#c026d3", "frambuesa": "#9f1239", "rojo": "#dc2626",
+      "bordó": "#7f1d1d", "bordo": "#7f1d1d", "ciruela": "#581c87", "uva": "#6b21a8",
+      "lila": "#c084fc", "lavanda": "#e9d5ff", "malva": "#b57edc", "violeta": "#7e22ce",
+      "verde": "#15803d", "verde militar": "#4b5320", "verde oliva": "#6b8e23",
+      "verde musgo": "#556b2f", "verde seco": "#8f9779", "verde agua": "#6ee7b7",
+      "verde benetton": "#009a44", "verde esmeralda": "#10b981", "turquesa": "#06b6d4",
+      "petroleo": "#0f4c5c", "petróleo": "#0f4c5c", "celeste": "#7dd3fc", "aero": "#60a5fa",
+      "azul": "#2563eb", "azul francia": "#1d4ed8", "azul marino": "#1e3a8a",
+      "jean": "#3b6998", "denim": "#3b6998",
+      "gris": "#64748b", "gris melange": "#9ca3af", "topo": "#8b8589", "peltre": "#475569",
+      "dorado": "linear-gradient(135deg, #fde047, #ca8a04)",
+      "plateado": "linear-gradient(135deg, #f1f5f9, #94a3b8)",
+      "champagne": "#f7e7ce",
+      "estampado": "conic-gradient(#f472b6, #facc15, #38bdf8, #4ade80, #f472b6)",
+      "floreado": "conic-gradient(#fb7185, #fde047, #34d399, #fb7185)",
+      "animal print": "radial-gradient(circle, #451a03 25%, #d97706 60%, #fde68a 100%)",
+      "rayado": "repeating-linear-gradient(45deg, #0f172a, #0f172a 4px, #ffffff 4px, #ffffff 8px)",
+      "multicolor": "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)"
     };
+
+    let customHexMap = JSON.parse(localStorage.getItem("more_custom_colors") || "{}");
+
+    function addCustomColorFromPicker() {
+      const hex = document.getElementById("adm-color-picker").value;
+      const nameInput = document.getElementById("adm-color-custom-name");
+      const colorsInput = document.getElementById("adm-colors");
+      const label = (nameInput.value || "").trim() || hex;
+
+      customHexMap[label.toLowerCase()] = hex;
+      localStorage.setItem("more_custom_colors", JSON.stringify(customHexMap));
+
+      const current = colorsInput.value.split(",").map(c => c.trim()).filter(Boolean);
+      if (!current.some(c => c.toLowerCase() === label.toLowerCase())) {
+        current.push(label);
+        colorsInput.value = current.join(", ");
+      }
+      nameInput.value = "";
+    }
 
     const DEFAULT_PRODUCTS = [];
     let db = null;
@@ -607,11 +654,13 @@
       }
 
       const sizes = sizesRaw.length ? sizesRaw : ["Único"];
-      const colors = (colorNames.length ? colorNames : ["Único"]).map(c => ({
-        name: c,
-        hex: COLOR_MAP[c.toLowerCase()] || "#94a3b8"
+            const colors = (colorNames.length ? colorNames : ["Único"]).map(c => {
+        const key = c.toLowerCase();
+        return {
+          name: c,
+          hex: customHexMap[key] || COLOR_MAP[key] || (c.startsWith("#") ? c : "#94a3b8")
+        };
       }));
-
       submitBtn.disabled = true;
       submitBtn.textContent = "Guardando...";
 
