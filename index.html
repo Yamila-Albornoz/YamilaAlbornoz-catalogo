@@ -59,7 +59,6 @@
       padding: 10px 6px; border-radius: 10px; font-weight: 700; font-size: 0.85rem; cursor: pointer; text-align: center;
     }
     .aud-btn.active { background: var(--pink-bg); border-color: #0f172a; color: #0f172a; }
-
     .admin-panel {
       display: none; background: #fff; border: 2px solid #0f172a;
       border-radius: 14px; padding: 16px; margin-bottom: 20px;
@@ -186,14 +185,9 @@
             <option value="Niños">Niños / Bebés</option>
           </select>
         </div>
-                <div class="admin-field">
-          <label>Colores (escribí o elegí en la paleta)</label>
-          <input type="text" id="adm-colors" value="Negro, Blanco, Azul" placeholder="Ej. Camel, Negro" />
-          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
-            <input type="color" id="adm-color-picker" value="#c19a6b" style="width:42px; height:34px; padding:2px; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer;" title="Elegir color en paleta" />
-            <input type="text" id="adm-color-custom-name" placeholder="Nombre del tono (ej. Camel)" style="flex:1; padding:7px; font-size:0.8rem;" />
-            <button type="button" class="btn-sec" onclick="addCustomColorFromPicker()" style="padding:7px 10px; font-size:0.78rem; white-space:nowrap;">+ Sumar</button>
-          </div>
+        <div class="admin-field">
+          <label>Nombre de la prenda *</label>
+          <input type="text" id="adm-name" placeholder="Ej. Vestido Midi Saten" />
         </div>
         <div class="admin-field">
           <label>Categoría</label>
@@ -220,8 +214,13 @@
           <input type="text" id="adm-sizes" value="S, M, L, XL" placeholder="Ej. 4, 6, 8, 10 o S, M, L" />
         </div>
         <div class="admin-field">
-          <label>Colores (separados por coma)</label>
-          <input type="text" id="adm-colors" value="Negro, Blanco, Azul" />
+          <label>Colores (escribí o elegí en la paleta)</label>
+          <input type="text" id="adm-colors" value="Negro, Blanco, Azul" placeholder="Ej. Camel, Negro" />
+          <div style="display:flex; gap:6px; align-items:center; margin-top:4px;">
+            <input type="color" id="adm-color-picker" value="#c19a6b" style="width:42px; height:34px; padding:2px; border:1px solid #cbd5e1; border-radius:6px; cursor:pointer;" title="Elegir color en paleta" />
+            <input type="text" id="adm-color-custom-name" placeholder="Nombre del tono (ej. Camel)" style="flex:1; padding:7px; font-size:0.8rem;" />
+            <button type="button" class="btn-sec" onclick="addCustomColorFromPicker()" style="padding:7px 10px; font-size:0.78rem; white-space:nowrap;">+ Sumar</button>
+          </div>
         </div>
         <div class="admin-field">
           <label>Stock por Color-Talle (opcional)</label>
@@ -244,7 +243,6 @@
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importCatalog(event)" />
       </div>
     </div>
-
     <div class="audience-tabs">
       <button class="aud-btn active" onclick="setAudience('Todos', this)">Todo</button>
       <button class="aud-btn" onclick="setAudience('Mujer', this)">Mujer</button>
@@ -294,6 +292,7 @@
 
     <div class="grid" id="product-grid"></div>
   </div>
+
   <div class="modal-backdrop" id="measure-modal" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-head">
@@ -332,12 +331,11 @@
       <button class="clear-btn" onclick="clearCart()">Vaciar carrito</button>
     </div>
   </div>
-
-      <script>
+  <script>
     const CDN_BASE = "https://www.gstatic." + "com/firebasejs/10.12.2/";
     document.write('<script src="' + CDN_BASE + 'firebase-app-compat.js"><\/script>');
     document.write('<script src="' + CDN_BASE + 'firebase-firestore-compat.js"><\/script>');
-      </script>
+  </script>
 
   <script>
     const FIREBASE_CONFIG = {
@@ -355,7 +353,8 @@
     const CASH_DISCOUNT = 0.20;
 
     const PLACEHOLDER_IMG = "data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='400' height='300'><rect width='100%' height='100%' fill='%23fce7f3'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='22' fill='%230f172a'>Yamila Albornoz</text></svg>";
-        const COLOR_MAP = {
+
+    const COLOR_MAP = {
       "negro": "#111827", "blanco": "#ffffff", "off white": "#f8fafc", "hueso": "#f5f5dc",
       "manteca": "#fffdd0", "crudo": "#fef3c7", "natural": "#faf5e6", "arena": "#e5d3b3",
       "beige": "#d6d3d1", "nude": "#e3bc9a", "vison": "#a89f91", "visón": "#a89f91",
@@ -384,7 +383,6 @@
       "rayado": "repeating-linear-gradient(45deg, #0f172a, #0f172a 4px, #ffffff 4px, #ffffff 8px)",
       "multicolor": "conic-gradient(red, yellow, lime, aqua, blue, magenta, red)"
     };
-
     let customHexMap = JSON.parse(localStorage.getItem("more_custom_colors") || "{}");
 
     function addCustomColorFromPicker() {
@@ -445,6 +443,7 @@
     } else {
       statusBadge.textContent = "🟡 Modo local: configurá FIREBASE_CONFIG para sincronizar en la nube";
     }
+
     function stockKey(color, size) {
       return `${(color || "Único").trim()}-${(size || "Único").trim()}`;
     }
@@ -526,7 +525,6 @@
     function formatARS(num) {
       return "$" + Math.round(num).toLocaleString("es-AR");
     }
-
     function toggleAdminAuth() {
       if (isAdmin) {
         document.getElementById("admin-panel").classList.toggle("open");
@@ -573,6 +571,7 @@
         renderProducts();
       }
     }
+
     function compressImages(files, callback) {
       if (!files || !files.length) return callback([]);
       const results = [];
@@ -654,13 +653,14 @@
       }
 
       const sizes = sizesRaw.length ? sizesRaw : ["Único"];
-            const colors = (colorNames.length ? colorNames : ["Único"]).map(c => {
+      const colors = (colorNames.length ? colorNames : ["Único"]).map(c => {
         const key = c.toLowerCase();
         return {
           name: c,
           hex: customHexMap[key] || COLOR_MAP[key] || (c.startsWith("#") ? c : "#94a3b8")
         };
       });
+
       submitBtn.disabled = true;
       submitBtn.textContent = "Guardando...";
 
@@ -724,7 +724,6 @@
         finalizeSave([]);
       }
     }
-
     async function deleteProduct(id) {
       if (!confirm("¿Seguro que querés eliminar esta prenda?")) return;
       try {
@@ -777,6 +776,7 @@
       };
       reader.readAsText(file);
     }
+
     function setAudience(aud, btn) {
       currentAudience = aud;
       document.querySelectorAll(".aud-btn").forEach(b => b.classList.remove("active"));
@@ -810,7 +810,7 @@
         const matchAud = currentAudience === "Todos" || (p.audience || "Mujer") === currentAudience;
         const matchCat = currentCategory === "Todos" || p.category === currentCategory;
         const matchSize = sizeFilter === "ALL" || p.sizes.includes(sizeFilter);
-        const matchText = p.name.toLowerCase().includes(q) || p.fabric.toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
+        const matchText = p.name.toLowerCase().includes(q) || (p.fabric || "").toLowerCase().includes(q) || p.category.toLowerCase().includes(q);
         return matchAud && matchCat && matchSize && matchText;
       });
 
@@ -860,7 +860,7 @@
             </div>
             <div class="card-body">
               <div class="card-title">${p.name}</div>
-              <div class="card-fabric">${p.fabric}</div>
+              <div class="card-fabric">${p.fabric || ""}</div>
               <div class="label-mini">Color: <span class="color-name">${st.color}</span></div>
               <div class="colors">
                 ${p.colors.map(c => `<button class="color-dot ${st.color === c.name ? "selected" : ""}" style="background:${c.hex};" title="${c.name}" onclick="pickColor('${pid}', '${c.name}')"></button>`).join("")}
@@ -958,7 +958,6 @@
     function closeModal() {
       document.getElementById("measure-modal").classList.remove("open");
     }
-
     function addToCart(id) {
       const pid = String(id);
       const p = products.find(x => String(x.id) === pid);
